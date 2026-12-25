@@ -54,7 +54,7 @@ const Projects = () => {
       tag: "Full-stack · LMS",
       description: "A full learning platform for an online Quran academy with admin, teacher, student and parent dashboards. Handles batches, attendance, Hifz progress, recorded homework with teacher feedback, quizzes, automatic monthly fees with Razorpay, email receipts and push notifications in English, Urdu and Hindi.",
       technologies: ["React", "Node.js", "Express", "MongoDB", "JWT", "Razorpay"],
-      liveUrl: "",
+      liveUrl: "https://al-fatima-academy.onrender.com",
       githubUrl: `${GITHUB}/Al-Fatima-Online-Quran-Academy`,
       icon: GraduationCap,
     },
