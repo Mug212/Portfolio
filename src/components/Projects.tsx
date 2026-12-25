@@ -205,7 +205,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               aria-hidden="true"
             />
             <Icon className="relative text-primary transition-transform duration-500 group-hover:scale-110" size={52} aria-hidden="true" />
-            <span className="relative font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{project.tag}</span>
+            <span className="relative px-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{project.technologies.slice(0, 3).join(" · ")}</span>
           </div>
         ) : (
           <img
