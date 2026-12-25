@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# single-page app: send unknown paths to index.html so the 404 page can show
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

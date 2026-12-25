@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, FolderGit2, Github, Linkedin, Mail } from "lucide-react";
 import SelectBox from "./SelectBox";
-import resumePdf from "@/assets/Mohammad_Umair_Ganie_Resume.pdf.asset.json";
+
+const RESUME_URL = "/Mohammad_Umair_Ganie_Resume.pdf";
 
 /** A small editor window that introduces Mohammad as a typed object. */
 const CodeCard = () => (
@@ -75,7 +76,7 @@ const CodeCard = () => (
 const Hero = () => {
   const downloadResume = () => {
     const a = document.createElement('a');
-    a.href = resumePdf.url;
+    a.href = RESUME_URL;
     a.download = 'Mohammad_Umair_Ganie_Resume.pdf';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
