@@ -73,7 +73,8 @@ const Projects = () => {
       tag: "Mobile · Offline-first",
       description: "A private, offline-first mobile app for daily spiritual self-accountability. Tracks prayers, adhkar and Quran reading, shows prayer times by location with reminders, and builds day to year reports exported as PDF. PIN or fingerprint lock, no account, 7 languages.",
       technologies: ["React Native", "Expo", "TypeScript", "SQLite", "Zustand"],
-      liveUrl: "",
+      liveUrl: "https://expo.dev/artifacts/eas/GSqnuTqfPlKttVilJPMKrwv8pw4EQh6jOQI6L4flytg.apk",
+      liveLabel: "Download APK",
       githubUrl: `${GITHUB}/Muhasabah`,
       icon: Smartphone,
     },
@@ -163,6 +164,7 @@ type Project = {
   image?: string;
   technologies: string[];
   liveUrl: string;
+  liveLabel?: string;
   githubUrl: string;
   icon: LucideIcon;
 };
@@ -235,7 +237,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
         <div className="mt-auto flex flex-wrap gap-3">
           {isRealLink(project.liveUrl) ? (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5">
-              Live Demo
+              {project.liveLabel ?? "Live Demo"}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           ) : (
