@@ -69,7 +69,7 @@ const About = () => {
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[var(--radius)] bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <item.icon size={22} aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-foreground">{item.title}</h3>
+                <h3 className="mb-2 text-lg font-normal text-foreground">{item.title}</h3>
                 <p className="font-mono text-xs leading-relaxed text-muted-foreground">{item.description}</p>
               </div>
             ))}

@@ -62,7 +62,7 @@ const Skills = () => {
             >
               <div className="flex items-center gap-3 border-b border-border bg-secondary/50 px-6 py-4">
                 <category.icon className="text-primary" size={20} aria-hidden="true" />
-                <h3 className="text-lg font-semibold text-foreground">
+                <h3 className="text-lg font-normal text-foreground">
                   {category.title}
                 </h3>
               </div>

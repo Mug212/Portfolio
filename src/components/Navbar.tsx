@@ -31,12 +31,14 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 py-3">
-          <a href="#home" className="group flex items-baseline gap-1 font-mono text-base font-semibold text-foreground sm:text-lg">
+          <a href="#home" className="group flex items-baseline gap-1 font-mono text-base font-medium text-foreground sm:text-lg">
             <span className="text-primary" aria-hidden="true">~/</span>
             <span className="hidden sm:inline">
               Mohammad <span className="text-primary">Umair Ganie</span>
             </span>
-            <span className="sm:hidden" aria-label="Mohammad Umair Ganie">umair-ganie</span>
+            <span className="sm:hidden" aria-label="Mohammad Umair Ganie">
+              mohammad<span className="text-primary">-umair</span>
+            </span>
             <span className="caret hidden text-primary sm:inline" aria-hidden="true" />
           </a>
 

@@ -107,7 +107,7 @@ const Hero = () => {
             <span className="text-primary">~/portfolio</span>
             <span aria-hidden="true">$</span> whoami
           </p>
-          <h1 className="mb-6 text-[2.5rem] font-bold leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">
+          <h1 className="mb-6 text-[2.5rem] font-light leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">
             Hi, I'm{" "}
             <SelectBox className="mt-2 px-2 sm:px-3">
               <span className="text-gradient">Mohammad Umair Ganie</span>
@@ -158,7 +158,7 @@ const Hero = () => {
             {stats.map((s) => (
               <div key={s.label} className="panel flex flex-col justify-between gap-6 p-5">
                 <div>
-                  <p className="font-display text-5xl font-bold text-primary">{s.value}</p>
+                  <p className="font-display text-5xl font-light text-primary">{s.value}</p>
                   <p className="mt-1 text-base font-medium text-foreground">{s.label}</p>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">{s.note}</p>
@@ -168,7 +168,7 @@ const Hero = () => {
               href="#contact"
               className="panel group flex flex-col justify-between gap-6 border-primary/40 bg-primary/10 p-5 transition-colors hover:bg-primary/20"
             >
-              <p className="font-display text-2xl font-semibold uppercase leading-tight text-foreground">
+              <p className="font-display text-2xl font-normal uppercase leading-tight text-foreground">
                 Let's build something together
               </p>
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-primary text-primary transition-all group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground">

@@ -27,7 +27,7 @@ const Contact = () => {
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="space-y-8" data-reveal>
             <div>
-              <h3 className="mb-4 text-3xl font-semibold text-foreground">Let's work together</h3>
+              <h3 className="mb-4 text-3xl font-light text-foreground">Let's work together</h3>
               <p className="leading-relaxed text-muted-foreground">
                 As a fresh Computer Science graduate, I'm eager to contribute to meaningful projects 
                 and grow professionally. Whether you're looking for a dedicated developer or need help 
@@ -111,7 +111,7 @@ const Contact = () => {
           <p className="mb-6 font-mono text-sm text-muted-foreground">
             <span className="text-primary">$</span> git commit -m "let's build something"
           </p>
-          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.08] text-foreground md:text-6xl">
+          <h2 className="mx-auto max-w-4xl text-4xl font-light leading-[1.08] text-foreground md:text-6xl">
             Have an idea? Let's turn it into{" "}
             <SelectBox className="px-2">
               <span className="text-gradient">production</span>
