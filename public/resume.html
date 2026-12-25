@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume · Mohammad Umair Ganie</title>
+  <meta name="description" content="Resume of Mohammad Umair Ganie, Full Stack Developer." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b0b0c; color: #ececec; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 300; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; background: rgba(11,11,12,.85); backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+    .name { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name span { color: #f26b2c; }
+    .actions { display: flex; gap: 8px; flex-shrink: 0; }
+    a.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; font-size: 14px; text-decoration: none;
+      border: 1px solid #333; color: #ececec; }
+    a.btn.primary { background: #f26b2c; border-color: #f26b2c; color: #111; font-weight: 500; }
+    main { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px 12px 40px; }
+    canvas { width: 100%; max-width: 860px; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.8); }
+    .msg { color: #9a9a9a; font-size: 14px; padding: 40px 16px; text-align: center; }
+    .msg a { color: #f26b2c; }
+    @media (max-width: 420px) { a.btn.back { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name">~/ mohammad<span>-umair</span>/resume</div>
+    <div class="actions">
+      <a class="btn back" href="./">Portfolio</a>
+      <a class="btn primary" href="Mohammad_Umair_Ganie_Resume.pdf" download="Mohammad_Umair_Ganie_Resume.pdf">Download PDF</a>
+    </div>
+  </header>
+  <main id="pages"><p class="msg" id="status">Loading resume…</p></main>
+  <script type="module">
+    // Draws each page of the PDF so the resume shows on every phone and browser,
+    // including Android browsers that download PDFs instead of opening them.
+    const PDF = "Mohammad_Umair_Ganie_Resume.pdf";
+    const status = document.getElementById("status");
+    const pagesEl = document.getElementById("pages");
+    try {
+      const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+      const doc = await pdfjs.getDocument(PDF).promise;
+      const render = async () => {
+        pagesEl.innerHTML = "";
+        const width = Math.min(860, document.documentElement.clientWidth - 24);
+        const ratio = window.devicePixelRatio || 1;
+        for (let n = 1; n <= doc.numPages; n++) {
+          const page = await doc.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: (width / base.width) * ratio });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          canvas.setAttribute("aria-label", `Resume page ${n}`);
+          pagesEl.appendChild(canvas);
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        }
+      };
+      await render();
+      let t;
+      addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 250); });
+    } catch (e) {
+      console.error(e);
+      status.innerHTML = 'The preview could not load here. <a href="' + PDF + '">Open the resume PDF</a> instead.';
+    }
+  </script>
+</body>
+</html>

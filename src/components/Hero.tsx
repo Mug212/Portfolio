@@ -1,7 +1,8 @@
-import { ArrowUpRight, Download, FolderGit2, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Eye, FolderGit2, Github, Linkedin, Mail } from "lucide-react";
 import SelectBox from "./SelectBox";
 
 const RESUME_URL = `${import.meta.env.BASE_URL}Mohammad_Umair_Ganie_Resume.pdf`;
+const RESUME_PREVIEW_URL = `${import.meta.env.BASE_URL}resume.html`;
 
 /** A small editor window that introduces Mohammad as a typed object. */
 const CodeCard = () => (
@@ -132,6 +133,10 @@ const Hero = () => {
               <Download size={18} aria-hidden="true" />
               Download Resume
             </button>
+            <a href={RESUME_PREVIEW_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full sm:w-auto">
+              <Eye size={18} aria-hidden="true" />
+              Preview Resume
+            </a>
           </div>
 
           <div className="flex justify-center gap-3">
