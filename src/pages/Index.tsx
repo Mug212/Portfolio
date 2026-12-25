@@ -8,6 +8,7 @@ import { lazy, Suspense } from "react";
 import CursorFollower from "../components/CursorFollower";
 import TechMarquee from "../components/TechMarquee";
 import { useReveal } from "../hooks/use-reveal";
+import SafeBoundary from "../components/SafeBoundary";
 
 const ThreeBackground = lazy(() => import("../components/ThreeBackground"));
 
@@ -25,9 +26,11 @@ const Index = () => {
         <div className="bg-dots absolute -left-10 top-40 h-72 w-72" />
         <div className="bg-dots absolute -right-10 top-[28rem] h-72 w-72" />
       </div>
-      <Suspense fallback={null}>
-        <ThreeBackground />
-      </Suspense>
+      <SafeBoundary>
+        <Suspense fallback={null}>
+          <ThreeBackground />
+        </Suspense>
+      </SafeBoundary>
       <div aria-hidden="true" className="scanlines pointer-events-none fixed inset-0 z-[60]" />
       <CursorFollower />
       <Navbar />

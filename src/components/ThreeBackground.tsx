@@ -63,7 +63,17 @@ const SHAPES: { position: [number, number, number]; geometry: 'sphere' | 'box' |
   { position: [2, -3, -2], geometry: 'torus' },
 ];
 
+const hasWebGL = () => {
+  try {
+    const c = document.createElement('canvas');
+    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+};
+
 const ThreeBackground = () => {
+  const [supported] = useState(hasWebGL);
   const { theme } = useTheme();
   const [look, setLook] = useState<Look>(() => readLook(theme));
   const [animate, setAnimate] = useState(true);
@@ -81,6 +91,8 @@ const ThreeBackground = () => {
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
   }, []);
+
+  if (!supported) return null;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
