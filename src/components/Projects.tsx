@@ -1,6 +1,7 @@
 
-import { ExternalLink, Github } from "lucide-react";
-import { Button } from "./ui/button";
+import { useState } from "react";
+import { ArrowUpRight, Code2, Github } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const Projects = () => {
   const projects = [
@@ -39,75 +40,103 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 opacity-0 animate-fade-in" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Featured <span className="text-blue-400">Projects</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            A showcase of my work in web development, cybersecurity, and programming
-          </p>
-        </div>
+    <section id="projects" className="relative py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          comment="selected work"
+          title="Featured"
+          highlight="Projects"
+          subtitle="A showcase of my work in web development, cybersecurity, and programming"
+        />
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
-            <div 
-              key={index}
-              className="bg-slate-800/50 backdrop-blur-sm rounded-lg border border-slate-700/50 overflow-hidden group hover:border-blue-500/50 transition-all duration-300 transform hover:scale-105 opacity-0 animate-fade-in"
-              style={{ animationDelay: `${0.4 + index * 0.2}s`, animationFillMode: 'forwards' }}
-            >
-              <div className="relative overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
-              </div>
-              
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-white mb-3">{project.title}</h3>
-                <p className="text-gray-400 mb-4 leading-relaxed">{project.description}</p>
-                
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span 
-                      key={techIndex}
-                      className="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-xs"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex gap-4">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    className="border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white"
-                    onClick={() => window.open(project.liveUrl, '_blank')}
-                  >
-                    <ExternalLink size={16} className="mr-2" />
-                    Live Demo
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    className="border-gray-500 text-gray-400 hover:bg-gray-500 hover:text-white"
-                    onClick={() => window.open(project.githubUrl, '_blank')}
-                  >
-                    <Github size={16} className="mr-2" />
-                    Source Code
-                  </Button>
-                </div>
-              </div>
-            </div>
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
       </div>
     </section>
+  );
+};
+
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  liveUrl: string;
+  githubUrl: string;
+};
+
+const isRealLink = (url: string) => Boolean(url) && url !== "#";
+
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+  const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+  return (
+    <article
+      data-reveal
+      style={{ transitionDelay: `${(index % 2) * 0.12}s` }}
+      className="panel group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_24px_60px_-30px_hsl(var(--primary)/0.6)]"
+    >
+      {/* window bar */}
+      <div className="flex items-center gap-2 border-b border-border bg-secondary/60 px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
+        <span className="ml-2 truncate font-mono text-xs text-muted-foreground">~/projects/{slug}</span>
+      </div>
+
+      <div className="relative aspect-[16/8] overflow-hidden bg-secondary">
+        {imgFailed ? (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 via-secondary to-accent/20">
+            <Code2 className="text-primary" size={44} aria-hidden="true" />
+          </div>
+        ) : (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+      </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="mb-3 text-2xl font-semibold text-foreground">{project.title}</h3>
+        <p className="mb-5 leading-relaxed text-muted-foreground">{project.description}</p>
+
+        <div className="mb-6 flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <span key={tech} className="chip">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-auto flex flex-wrap gap-3">
+          {isRealLink(project.liveUrl) ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5">
+              Live Demo
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="inline-flex h-11 items-center rounded-[var(--radius)] border border-dashed border-border px-5 font-mono text-xs text-muted-foreground">
+              Live demo coming soon
+            </span>
+          )}
+          {isRealLink(project.githubUrl) && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost h-11 px-5">
+              <Github size={16} aria-hidden="true" />
+              Source Code
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 };
 

@@ -1,7 +1,76 @@
-
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
-import { Button } from "./ui/button";
+import { ArrowUpRight, Download, FolderGit2, Github, Linkedin, Mail } from "lucide-react";
+import SelectBox from "./SelectBox";
 import resumePdf from "@/assets/Mohammad_Umair_Ganie_Resume.pdf.asset.json";
+
+/** A small editor window that introduces Mohammad as a typed object. */
+const CodeCard = () => (
+  <div
+    className="panel h-full w-full overflow-hidden text-left shadow-[0_30px_80px_-30px_hsl(var(--primary)/0.45)]"
+  >
+    <div className="flex items-center gap-2 border-b border-border bg-secondary/60 px-4 py-3">
+      <span className="h-3 w-3 rounded-full bg-[#ff5f57]" aria-hidden="true" />
+      <span className="h-3 w-3 rounded-full bg-[#febc2e]" aria-hidden="true" />
+      <span className="h-3 w-3 rounded-full bg-[#28c840]" aria-hidden="true" />
+      <span className="ml-3 font-mono text-xs text-muted-foreground">developer.ts</span>
+    </div>
+    <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-6 sm:text-sm sm:leading-7">
+      <code>
+        <span className="text-tok-com">{"// hello, world"}</span>
+        {"\n"}
+        <span className="text-tok-kw">const</span> <span className="text-tok-fn">developer</span>
+        <span className="text-muted-foreground"> = {"{"}</span>
+        {"\n  "}
+        <span className="text-tok-key">name</span>
+        <span className="text-muted-foreground">: </span>
+        <span className="text-tok-str">"Mohammad Umair Ganie"</span>
+        <span className="text-muted-foreground">,</span>
+        {"\n  "}
+        <span className="text-tok-key">role</span>
+        <span className="text-muted-foreground">: </span>
+        <span className="text-tok-str">"Full Stack Developer"</span>
+        <span className="text-muted-foreground">,</span>
+        {"\n  "}
+        <span className="text-tok-key">stack</span>
+        <span className="text-muted-foreground">: [</span>
+        <span className="text-tok-str">"React"</span>
+        <span className="text-muted-foreground">, </span>
+        <span className="text-tok-str">"Node"</span>
+        <span className="text-muted-foreground">, </span>
+        <span className="text-tok-str">"Express"</span>
+        <span className="text-muted-foreground">, </span>
+        <span className="text-tok-str">"MongoDB"</span>
+        <span className="text-muted-foreground">],</span>
+        {"\n  "}
+        <span className="text-tok-key">alsoSpeaks</span>
+        <span className="text-muted-foreground">: [</span>
+        <span className="text-tok-str">"Python"</span>
+        <span className="text-muted-foreground">, </span>
+        <span className="text-tok-str">"SQL"</span>
+        <span className="text-muted-foreground">],</span>
+        {"\n  "}
+        <span className="text-tok-key">education</span>
+        <span className="text-muted-foreground">: </span>
+        <span className="text-tok-str">"B.Tech CSE, Mewar University"</span>
+        <span className="text-muted-foreground">,</span>
+        {"\n  "}
+        <span className="text-tok-key">location</span>
+        <span className="text-muted-foreground">: </span>
+        <span className="text-tok-str">"Baramulla, J&amp;K"</span>
+        <span className="text-muted-foreground">,</span>
+        {"\n"}
+        <span className="text-muted-foreground">{"};"}</span>
+        {"\n\n"}
+        <span className="text-tok-fn">developer</span>
+        <span className="text-muted-foreground">.</span>
+        <span className="text-tok-fn">build</span>
+        <span className="text-muted-foreground">(</span>
+        <span className="text-tok-str">"something great"</span>
+        <span className="text-muted-foreground">);</span>
+        <span className="caret" aria-hidden="true" />
+      </code>
+    </pre>
+  </div>
+);
 
 const Hero = () => {
   const downloadResume = () => {
@@ -15,58 +84,100 @@ const Hero = () => {
     document.body.removeChild(a);
   };
 
+  const socials = [
+    { href: "https://github.com/umairganie", label: "GitHub", Icon: Github },
+    { href: "https://linkedin.com/in/mohammad-umair-ganie", label: "LinkedIn", Icon: Linkedin },
+    { href: "mailto:my953547@gmail.com", label: "Email", Icon: Mail },
+  ];
+
+  // Figures taken from the About section of this site.
+  const stats = [
+    { value: "35%", label: "Faster page loads", note: "React lazy loading, code-splitting and DB indexing at NIT Srinagar" },
+    { value: "15%", label: "Better user retention", note: "From a smoother React/Next.js UI with Redux" },
+    { value: "7.5", label: "CGPA", note: "B.Tech in Computer Science Engineering, Mewar University" },
+  ];
+
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24">
-      {/* Background Animation */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <div className="animate-fade-in">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Mohammad Umair Ganie</span>
+    <section id="home" className="relative overflow-hidden pb-20 pt-32 md:pt-40">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl text-center opacity-0 animate-fade-in" style={{ animationFillMode: "forwards" }}>
+          <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur-sm sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]" aria-hidden="true" />
+            <span className="text-primary">~/portfolio</span>
+            <span aria-hidden="true">$</span> whoami
+          </p>
+          <h1 className="mb-6 text-[2.5rem] font-bold leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">
+            Hi, I'm{" "}
+            <SelectBox className="mt-2 px-2 sm:px-3">
+              <span className="text-gradient">Mohammad Umair Ganie</span>
+            </SelectBox>
           </h1>
-          <h2 className="text-2xl md:text-3xl text-gray-300 mb-8 font-light">
-            Full Stack Developer
+          <h2 className="mb-7 font-mono text-lg font-medium text-muted-foreground md:text-2xl">
+            <span className="text-primary" aria-hidden="true">&gt; </span>
+            <span className="caret">Full Stack Developer</span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+          <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             Computer Science Engineering student with hands-on experience building responsive web
             applications, RESTful systems, and data-driven solutions. Proficient in Python, JavaScript,
             React.js, Node.js, Express.js, SQL, and MongoDB.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-            <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+
+          <div className="mb-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#projects" className="btn-primary w-full sm:w-auto">
+              <FolderGit2 size={18} aria-hidden="true" />
               View My Projects
-            </Button>
-            <Button 
-              variant="outline" 
-              className="border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-8 py-3 rounded-full transition-all duration-300"
-              onClick={downloadResume}
-            >
+            </a>
+            <button type="button" className="btn-ghost w-full sm:w-auto" onClick={downloadResume}>
+              <Download size={18} aria-hidden="true" />
               Download Resume
-            </Button>
+            </button>
           </div>
 
-          <div className="flex justify-center space-x-6 mb-16">
-            <a href="https://github.com/umairganie" className="text-gray-400 hover:text-blue-400 transition-colors duration-300 transform hover:scale-110">
-              <Github size={24} />
-            </a>
-            <a href="https://linkedin.com/in/mohammad-umair-ganie" className="text-gray-400 hover:text-blue-400 transition-colors duration-300 transform hover:scale-110">
-              <Linkedin size={24} />
-            </a>
-            <a href="mailto:my953547@gmail.com" className="text-gray-400 hover:text-blue-400 transition-colors duration-300 transform hover:scale-110">
-              <Mail size={24} />
-            </a>
+          <div className="flex justify-center gap-3">
+            {socials.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="flex h-11 w-11 items-center justify-center rounded-[var(--radius)] border border-border bg-card/60 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
+              >
+                <Icon size={20} />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ArrowDown className="text-gray-400" size={24} />
+        {/* bento: code window beside key numbers */}
+        <div className="mx-auto mt-20 grid max-w-6xl gap-4 rounded-[calc(var(--radius)+10px)] border border-border bg-card/40 p-3 backdrop-blur-sm sm:p-4 lg:grid-cols-[1.15fr_1fr]" data-reveal>
+          <CodeCard />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {stats.map((s) => (
+              <div key={s.label} className="panel flex flex-col justify-between gap-6 p-5">
+                <div>
+                  <p className="font-display text-5xl font-bold text-primary">{s.value}</p>
+                  <p className="mt-1 text-base font-medium text-foreground">{s.label}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-muted-foreground">{s.note}</p>
+              </div>
+            ))}
+            <a
+              href="#contact"
+              className="panel group flex flex-col justify-between gap-6 border-primary/40 bg-primary/10 p-5 transition-colors hover:bg-primary/20"
+            >
+              <p className="font-display text-2xl font-semibold uppercase leading-tight text-foreground">
+                Let's build something together
+              </p>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-primary text-primary transition-all group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
         </div>
       </div>
+
     </section>
   );
 };

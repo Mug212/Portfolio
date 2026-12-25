@@ -1,60 +1,96 @@
-
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme, type Theme } from '@/hooks/use-theme';
 
-const FloatingGeometry = ({ position, geometry }: { position: [number, number, number], geometry: 'sphere' | 'box' | 'torus' }) => {
-  const meshRef = useRef<THREE.Mesh>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x += 0.01;
-      meshRef.current.rotation.y += 0.01;
-      meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime + position[0]) * 0.5;
-    }
-  });
+type Look = { color: string; glow: string; opacity: number; wireframe: boolean };
 
-  const renderGeometry = () => {
-    switch (geometry) {
-      case 'sphere':
-        return <sphereGeometry args={[0.5, 32, 32]} />;
-      case 'box':
-        return <boxGeometry args={[0.8, 0.8, 0.8]} />;
-      case 'torus':
-        return <torusGeometry args={[0.6, 0.2, 16, 100]} />;
-      default:
-        return <sphereGeometry args={[0.5, 32, 32]} />;
-    }
+/** Reads the current theme's colours from the CSS variables so the shapes match it. */
+const readLook = (theme: Theme): Look => {
+  const css = getComputedStyle(document.documentElement);
+  const hsl = (name: string) => `hsl(${css.getPropertyValue(name).trim().split(/\s+/).join(', ')})`;
+  return {
+    color: hsl('--primary'),
+    glow: hsl('--accent'),
+    opacity: theme === 'daylight' ? 0.22 : theme === 'terminal' ? 0.5 : 0.45,
+    wireframe: theme === 'terminal',
   };
+};
+
+const FloatingGeometry = ({
+  position,
+  geometry,
+  look,
+  animate,
+}: {
+  position: [number, number, number];
+  geometry: 'sphere' | 'box' | 'torus';
+  look: Look;
+  animate: boolean;
+}) => {
+  const meshRef = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    if (!animate || !meshRef.current) return;
+    meshRef.current.rotation.x += 0.006;
+    meshRef.current.rotation.y += 0.008;
+    meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 0.8 + position[0]) * 0.4;
+  });
 
   return (
     <mesh ref={meshRef} position={position}>
-      {renderGeometry()}
-      <meshStandardMaterial 
-        color="#3b82f6" 
-        transparent 
-        opacity={0.6}
-        roughness={0.1}
-        metalness={0.9}
+      {geometry === 'box' && <boxGeometry args={[0.8, 0.8, 0.8]} />}
+      {geometry === 'torus' && <torusGeometry args={[0.6, 0.2, 16, 100]} />}
+      {geometry === 'sphere' && <sphereGeometry args={[0.5, 32, 32]} />}
+      <meshStandardMaterial
+        color={look.color}
+        transparent
+        opacity={look.opacity}
+        roughness={0.15}
+        metalness={0.85}
+        wireframe={look.wireframe}
       />
     </mesh>
   );
 };
 
+const SHAPES: { position: [number, number, number]; geometry: 'sphere' | 'box' | 'torus' }[] = [
+  { position: [-4, 2, -5], geometry: 'sphere' },
+  { position: [4, -2, -3], geometry: 'box' },
+  { position: [0, 3, -7], geometry: 'torus' },
+  { position: [-6, -1, -4], geometry: 'sphere' },
+  { position: [6, 1, -6], geometry: 'box' },
+  { position: [2, -3, -2], geometry: 'torus' },
+];
+
 const ThreeBackground = () => {
+  const { theme } = useTheme();
+  const [look, setLook] = useState<Look>(() => readLook(theme));
+  const [animate, setAnimate] = useState(true);
+
+  useEffect(() => {
+    // wait one frame so the new theme's variables are applied before reading them
+    const id = requestAnimationFrame(() => setLook(readLook(theme)));
+    return () => cancelAnimationFrame(id);
+  }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setAnimate(!mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   return (
-    <div className="fixed inset-0 -z-10">
-      <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} frameloop={animate ? 'always' : 'demand'}>
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} intensity={1} />
-        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#9333ea" />
-        
-        <FloatingGeometry position={[-4, 2, -5]} geometry="sphere" />
-        <FloatingGeometry position={[4, -2, -3]} geometry="box" />
-        <FloatingGeometry position={[0, 3, -7]} geometry="torus" />
-        <FloatingGeometry position={[-6, -1, -4]} geometry="sphere" />
-        <FloatingGeometry position={[6, 1, -6]} geometry="box" />
-        <FloatingGeometry position={[2, -3, -2]} geometry="torus" />
+        <pointLight position={[-10, -10, -10]} intensity={0.6} color={look.glow} />
+        {SHAPES.map((s, i) => (
+          <FloatingGeometry key={i} position={s.position} geometry={s.geometry} look={look} animate={animate} />
+        ))}
       </Canvas>
     </div>
   );

@@ -20,7 +20,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
+				sans: ['var(--font-sans)'],
+				display: ['var(--font-display)'],
+				mono: ['var(--font-mono)'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -55,6 +57,14 @@ export default {
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
+				},
+				tok: {
+					key: 'hsl(var(--tok-key))',
+					str: 'hsl(var(--tok-str))',
+					num: 'hsl(var(--tok-num))',
+					kw: 'hsl(var(--tok-kw))',
+					fn: 'hsl(var(--tok-fn))',
+					com: 'hsl(var(--tok-com))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
