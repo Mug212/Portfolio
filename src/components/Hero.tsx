@@ -86,8 +86,8 @@ const Hero = () => {
   };
 
   const socials = [
-    { href: "https://github.com/umairganie", label: "GitHub", Icon: Github },
-    { href: "https://linkedin.com/in/mohammad-umair-ganie", label: "LinkedIn", Icon: Linkedin },
+    { href: "https://github.com/Mug212", label: "GitHub", Icon: Github },
+    { href: "https://www.linkedin.com/in/mohammad-umair-194364196", label: "LinkedIn", Icon: Linkedin },
     { href: "mailto:my953547@gmail.com", label: "Email", Icon: Mail },
   ];
 
