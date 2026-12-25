@@ -27,7 +27,7 @@ const Projects = () => {
       tag: "AI · Fraud detection",
       description: "Checks job posts for scam signs, marks the evidence inside the text and links posts that reuse the same phone, email, website or payment ID. Combines 12 rules, a text model and a fraud-network graph into one explained risk score, plus company checks, resume matching and interview practice.",
       technologies: ["React", "TypeScript", "FastAPI", "scikit-learn", "NetworkX", "SQLAlchemy"],
-      liveUrl: "",
+      liveUrl: "https://ai-jobshield-kzuo.onrender.com",
       githubUrl: `${GITHUB}/AI-JobShield`,
       icon: ShieldCheck,
     },
