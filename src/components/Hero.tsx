@@ -1,7 +1,7 @@
 import { ArrowUpRight, Download, FolderGit2, Github, Linkedin, Mail } from "lucide-react";
 import SelectBox from "./SelectBox";
 
-const RESUME_URL = "/Mohammad_Umair_Ganie_Resume.pdf";
+const RESUME_URL = `${import.meta.env.BASE_URL}Mohammad_Umair_Ganie_Resume.pdf`;
 
 /** A small editor window that introduces Mohammad as a typed object. */
 const CodeCard = () => (
